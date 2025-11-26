@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MailFlow — Intelligent Email Analytics</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15), transparent 70%);
+      z-index: -1;
+    }
+    .hero-content {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+    h1 {
+      font-size: 72px;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      background: linear-gradient(to right, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -2px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="page-loader"><div class="spinner"></div></div>
+  <div class="hero-bg"></div>
+
+  <nav class="container flex justify-between items-center" style="padding-top: 24px;">
+    <div class="flex items-center gap-4">
+      <div style="width:32px;height:32px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:8px;"></div>
+      <span style="font-weight:700;font-size:20px;">MailFlow</span>
+    </div>
+    <div class="flex gap-4">
+      <a href="login.html" class="btn btn-outline">Log in</a>
+      <a href="login.html" class="btn btn-primary">Get Started</a>
+    </div>
+  </nav>
+
+  <section class="hero-content">
+    <div class="fade-in-up">
+      <div style="display:inline-block;padding:6px 16px;background:rgba(99,102,241,0.1);color:var(--primary);border-radius:20px;font-size:14px;font-weight:600;margin-bottom:24px;">
+        New: AI-Powered Subject Line Optimizer
+      </div>
+      <h1>Master Your<br>Email Campaigns</h1>
+      <p style="font-size:20px;color:var(--text-muted);max-width:600px;margin:0 auto 40px;">
+        Real-time analytics, audience segmentation, and predictive insights to skyrocket your open rates.
+      </p>
+      <div class="flex gap-4 justify-center">
+        <a href="login.html" class="btn btn-primary" style="padding:16px 32px;font-size:18px;">Start Free Trial</a>
+        <a href="#" class="btn btn-outline" style="padding:16px 32px;font-size:18px;">View Demo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature-grid">
+    <div class="glass-card p-8 fade-in-up delay-1" style="padding:32px;">
+      <div style="font-size:32px;margin-bottom:16px;">🚀</div>
+      <h3 style="font-size:24px;margin-bottom:12px;">High Deliverability</h3>
+      <p style="color:var(--text-muted);">Ensure your emails land in the inbox, not the spam folder, with our advanced routing.</p>
+    </div>
+    <div class="glass-card p-8 fade-in-up delay-2" style="padding:32px;">
+      <div style="font-size:32px;margin-bottom:16px;">📊</div>
+      <h3 style="font-size:24px;margin-bottom:12px;">Deep Analytics</h3>
+      <p style="color:var(--text-muted);">Track opens, clicks, and conversions in real-time with beautiful interactive charts.</p>
+    </div>
+    <div class="glass-card p-8 fade-in-up delay-3" style="padding:32px;">
+      <div style="font-size:32px;margin-bottom:16px;">🤖</div>
+      <h3 style="font-size:24px;margin-bottom:12px;">AI Optimization</h3>
+      <p style="color:var(--text-muted);">Let our AI suggest the best time to send and the perfect subject lines.</p>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid var(--border);padding:40px;text-align:center;color:var(--text-muted);">
+    <p>&copy; 2025 MailFlow Inc. All rights reserved.</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

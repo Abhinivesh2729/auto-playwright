@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MailFlow — Secure Login</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15), transparent 70%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 40px;
+    }
+    .input-group { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 8px; font-size: 14px; color: var(--text-muted); }
+    input {
+      width: 100%;
+      padding: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      transition: 0.2s;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: rgba(255,255,255,0.1);
+    }
+    .error-msg {
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: 6px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="page-loader"><div class="spinner"></div></div>
+  
+  <div class="login-wrap">
+    <div class="glass-card login-card fade-in-up">
+      <div class="text-center mb-4">
+        <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:12px;margin:0 auto 16px;"></div>
+        <h1 style="margin:0;font-size:24px;">Welcome back</h1>
+        <p style="color:var(--text-muted);margin-top:8px;">Enter your credentials to access your dashboard.</p>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="input-group">
+          <label for="username">Email Address</label>
+          <input id="username" name="username" type="text" value="" autocomplete="username" />
+          <div id="userError" class="error-msg">Please enter your email.</div>
+        </div>
+        
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" value="" autocomplete="current-password" />
+          <div id="passError" class="error-msg">Please enter your password.</div>
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-loading" style="width:100%;margin-top:8px;">Sign In</button>
+        
+        <div class="text-center mt-4">
+          <a href="#" style="font-size:14px;color:var(--text-muted);">Forgot password?</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('loginForm');
+      const username = document.getElementById('username');
+      const password = document.getElementById('password');
+      const userError = document.getElementById('userError');
+      const passError = document.getElementById('passError');
+      const btn = document.getElementById('loginBtn');
+
+      function validate() {
+        let ok = true;
+        const u = username.value.trim();
+        const p = password.value.trim();
+        
+        userError.style.display = u ? 'none' : 'block';
+        passError.style.display = p ? 'none' : 'block';
+        
+        if (!u || !p) ok = false;
+        return ok;
+      }
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (!validate()) {
+          // Shake animation
+          const card = document.querySelector('.login-card');
+          card.animate([
+            { transform: 'translateX(0)' },
+            { transform: 'translateX(-6px)' },
+            { transform: 'translateX(6px)' },
+            { transform: 'translateX(0)' }
+          ], { duration: 300 });
+          return;
+        }
+
+        // Simulate network request
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<div class="spinner" style="width:20px;height:20px;border-width:2px;"></div>';
+        btn.style.pointerEvents = 'none';
+
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1500);
+      }, false);
+    })();
+  </script>
+</body>
+</html>
